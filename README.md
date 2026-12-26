@@ -23,7 +23,6 @@
 ![FastAPI](https://img.shields.io/badge/FASTAPI-ecebe6?style=for-the-badge)
 ![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-ecebe6?style=for-the-badge)
 ![AWS](https://img.shields.io/badge/AWS-ecebe6?style=for-the-badge)
-![Power BI](https://img.shields.io/badge/POWER%20BI-ecebe6?style=for-the-badge)
 
 ---
 

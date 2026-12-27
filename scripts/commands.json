@@ -1,0 +1,471 @@
+[
+ {
+  "task": 3,
+  "ask": "Create a copy of /testbed/hello.php named /testbed/hello-COPY.php",
+  "command": "cp /testbed/hello.php /testbed/hello-COPY.php",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 4,
+  "ask": "Create a file /testbed/test.txt",
+  "command": "touch /testbed/test.txt",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 5,
+  "ask": "Create a directory /testbed/test_dir",
+  "command": "mkdir -p /testbed/test_dir",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 7,
+  "ask": "Print hello world",
+  "command": "echo 'hello world'",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 26,
+  "ask": "Print running processes in a tree format",
+  "command": "ps -e -o pid,ppid,cmd --forest",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 37,
+  "ask": "Print the openssl version",
+  "command": "openssl version",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 38,
+  "ask": "Base64 encode the string 'hello'",
+  "command": "echo 'hello' | base64",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 39,
+  "ask": "Base64 decode the string 'aGVsbG8='",
+  "command": "echo 'aGVsbG8=' | base64 --decode",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 42,
+  "ask": "Gzip the file /testbed/hello.php keeping the original file",
+  "command": "gzip /testbed/hello.php",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 43,
+  "ask": "Tar the file /testbed/hello.php to /testbed/hello.tar",
+  "command": "tar -cvf /testbed/hello.tar /testbed/hello.php",
+  "retries": 2,
+  "solved": false
+ },
+ {
+  "task": 44,
+  "ask": "Show apt information about the curl package",
+  "command": "apt-cache show curl",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 49,
+  "ask": "Time how long it takes to run the command echo 'hello'",
+  "command": "time echo 'hello'",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 61,
+  "ask": "Create a symbolic link to /testbed/hello.php named /testbed/link",
+  "command": "ln -s /testbed/hello.php /testbed/link",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 62,
+  "ask": "Change the ownership of /testbed/test.txt to user 'nobody'",
+  "command": "sudo chown nobody /testbed/test.txt",
+  "retries": 2,
+  "solved": false
+ },
+ {
+  "task": 63,
+  "ask": "Change the group of /testbed/test.txt to group 'nogroup'",
+  "command": "sudo chgrp nogroup /testbed/test.txt",
+  "retries": 2,
+  "solved": false
+ },
+ {
+  "task": 73,
+  "ask": "Print current swap usage",
+  "command": "free -h | grep Swap",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 74,
+  "ask": "Print a list of active kernel parameters",
+  "command": "ls /proc/sys/kernel",
+  "retries": 1,
+  "solved": true
+ },
+ {
+  "task": 76,
+  "ask": "List available shells",
+  "command": "cat /etc/shells",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 79,
+  "ask": "Extract the filename from this path '/usr/local/bin/my_script.sh'",
+  "command": "basename /usr/local/bin/my_script.sh",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 80,
+  "ask": "Perform a dns lookup for google.com",
+  "command": "nslookup google.com",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 81,
+  "ask": "Extract the directory from this path '/usr/local/bin/my_script.sh'",
+  "command": "dirname /usr/local/bin/my_script.sh",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 90,
+  "ask": "Display the configured size of long integers",
+  "command": "echo $(getconf LONG_BIT)",
+  "retries": 1,
+  "solved": true
+ },
+ {
+  "task": 105,
+  "ask": "Create a file named 'world.txt' with the text 'hello' inside",
+  "command": "echo 'hello' > world.txt",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 106,
+  "ask": "Print the system's public ip address",
+  "command": "curl ifconfig.me",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 132,
+  "ask": "Counts all files in the /testbed folder and subfolders",
+  "command": "find /testbed -type f | wc -l",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 133,
+  "ask": "Count lines in each *.php file sorted by file in /testbed directory",
+  "command": "find /testbed -name '*.php' -exec wc -l {} + | sort",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 139,
+  "ask": "Create logs.tar.gz of all older than one day logs of Ubuntu",
+  "command": "tar -czf logs.tar.gz /var/log/* --mtime +1",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 144,
+  "ask": "Display the five biggest file sizes only in the /testbed directory",
+  "command": "du -ah /testbed | sort -rh | head -n 5",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 175,
+  "ask": "Print the last five lines of /system/folder1/data.csv",
+  "command": "tail -n 5 /system/folder1/data.csv",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 184,
+  "ask": "Print \"/system/folder3/temp/temp1/text1.txt\" without newline characters",
+  "command": "cat /system/folder3/temp/temp1/text1.txt",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 186,
+  "ask": "Print which files differ between /system/folder1 and /system/folder2",
+  "command": "diff /system/folder1 /system/folder2",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 188,
+  "ask": "Display the number of sub-directories under /system",
+  "command": "ls -l /system | grep '^d' | wc -l",
+  "retries": 1,
+  "solved": false
+ },
+ {
+  "task": 196,
+  "ask": "Dump \"/system/text1.txt\" as ASCII characters",
+  "command": "cat /system/text1.txt | od -A n -t c",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 199,
+  "ask": "Search in /system downwards all files whose size is greater than 10 bytes",
+  "command": "find /system -type f -size +10c",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 202,
+  "ask": "Find files in /workspace directory modified within 30 days",
+  "command": "find /workspace -type f -mtime -30",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 207,
+  "ask": "List all the files in the /workspace directory which are of size 0 bytes",
+  "command": "find /workspace -type f -size 0c",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 208,
+  "ask": "List all zero-length files under the /workspace directory",
+  "command": "find /workspace -type f -size 0c",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 212,
+  "ask": "List the details of all the text files in /workspace directory",
+  "command": "ls -l /workspace/*.txt",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 214,
+  "ask": "Move files in /workspace accessed less than one day ago to directory /",
+  "command": "find /workspace -type f -mtime -1 -exec mv {} / \\;",
+  "retries": 1,
+  "solved": false
+ },
+ {
+  "task": 216,
+  "ask": "Print disk usage of files or folders in /workspace",
+  "command": "du -sh /workspace/*",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 218,
+  "ask": "Print the 3 largest directories in /workspace",
+  "command": "du -h /workspace/* | sort -rh | head -n 3",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 219,
+  "ask": "Prints first line of \"/workspace/dir1/long.txt\"",
+  "command": "head -n 1 /workspace/dir1/long.txt",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 226,
+  "ask": "Search for the directory \"mysql\" in the workspace directory",
+  "command": "find /workspace -type d -name mysql",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 233,
+  "ask": "Create a copy of the /workspace directory structure in the /usr directory",
+  "command": "cp -r /workspace /usr",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 235,
+  "ask": "Find the largest 2 directories under /workspace directory",
+  "command": "du -ah /workspace | sort -rh | head -n 3 | tail -n 2",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 247,
+  "ask": "Display the file size of file '/workspace/dir1/sum.c' in bytes",
+  "command": "du -b /workspace/dir1/sum.c",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 250,
+  "ask": "Print percentage of the space used on the /workspace directory",
+  "command": "df -h /workspace | awk 'NR==2{printf \"%d%%\", $5}'",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 251,
+  "ask": "Print the contents of \"/workspace/dir1/long.txt\" in reverse order",
+  "command": "tac /workspace/dir1/long.txt",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 253,
+  "ask": "Create a symbolic link in the /workspace/dir1 to root folder",
+  "command": "ln -s / /workspace/dir1/root",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 256,
+  "ask": "Unpack all *.gz archives in the /workspace directory tree",
+  "command": "find /workspace -name '*.gz' -exec gunzip {} \\;",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 259,
+  "ask": "Retrieve only build number of current kernel, ie. #104",
+  "command": "uname -r | awk -F'-' '{print $2}'",
+  "retries": 0,
+  "solved": false
+ },
+ {
+  "task": 260,
+  "ask": "Print reverse lookup for adress 127.0.0.1",
+  "command": "nslookup 127.0.0.1",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 261,
+  "ask": "List file information of the full path of command \"grep\"",
+  "command": "ls -l $(which grep)",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 262,
+  "ask": "Extract host name part from \"http://www.google.com\"",
+  "command": "echo 'http://www.google.com' | awk -F[/:] '{print $4}'",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 266,
+  "ask": "Print numbers 1 through 10 separated by \":\"",
+  "command": "echo {1..10} | tr ' ' ':'",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 273,
+  "ask": "Print source of the file system containing current working directory",
+  "command": "df -T . | awk 'NR==2 {print $2}'",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 274,
+  "ask": "List all variables (names only) with names containing \"H\"",
+  "command": "env | grep '^H'",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 275,
+  "ask": "Print a list of unique users who are logged in",
+  "command": "who | awk '{print $1}' | sort | uniq",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 276,
+  "ask": "Ping 192.168.1.1",
+  "command": "ping -c 4 192.168.1.1",
+  "retries": 2,
+  "solved": false
+ },
+ {
+  "task": 280,
+  "ask": "Extract, sort and print only group names from /etc/group",
+  "command": "cut -d: -f1 /etc/group | sort",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 281,
+  "ask": "Calculate the sum of all the numbers from 1 to 10",
+  "command": "echo $((1+2+3+4+5+6+7+8+9+10))",
+  "retries": 0,
+  "solved": true
+ },
+ {
+  "task": 283,
+  "ask": "Print the number of python files in the testbed directory",
+  "command": "find testbed -name \"*.py\" | wc -l",
+  "retries": 2,
+  "solved": true
+ },
+ {
+  "task": 285,
+  "ask": "Search for all files containing the word 'Shell' in testbed",
+  "command": "grep -r 'Shell' testbed",
+  "retries": 2,
+  "solved": true
+ },
+ {
+  "task": 286,
+  "ask": "Find all symbolic links in the testbed directory",
+  "command": "find /path/to/testbed -type l",
+  "retries": 2,
+  "solved": false
+ },
+ {
+  "task": 287,
+  "ask": "Get the total size of all files in testbed/ and save it to total_size.txt",
+  "command": "du -sh testbed/ | awk '{print $1}' > total_size.txt",
+  "retries": 2,
+  "solved": false
+ },
+ {
+  "task": 289,
+  "ask": "Count the number of lines in files under the directory /testbed/dir2",
+  "command": "wc -l /testbed/dir2/*",
+  "retries": 2,
+  "solved": true
+ },
+ {
+  "task": 292,
+  "ask": "List all subdirectories of /testbed that are not named subdir1",
+  "command": "ls /testbed/ | grep -v 'subdir1'",
+  "retries": 2,
+  "solved": true
+ }
+]

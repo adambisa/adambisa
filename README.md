@@ -1,40 +1,9 @@
-<p align="center">
-  <img src="assets/header.svg" alt="Adam Bisa / Software engineer / ML / AI / Data" width="100%">
-</p>
+<a href="https://adambisa.dev"><img src="assets/asterisk.svg" width="100%" alt="Adam Bisa. AI, ML, software and data, Bratislava. The asterisk has one arm per weekday, and each grows with what I shipped that day."></a>
 
-**I BUILD MODELS, DATA PIPELINES, AND ANALYSIS THAT TURN RAW DATA INTO DECISIONS.**
+<a href="https://github.com/adambisa/change-of-heart"><img src="assets/change-of-heart.svg" width="100%" alt="change-of-heart: outlines and measures the heart in an MRI, then drafts a report a doctor signs. In progress."></a>
+<a href="https://github.com/adambisa/hotpotqa-rag"><img src="assets/hotpotqa-rag.svg" width="100%" alt="hotpotqa-rag: answers questions that need two Wikipedia pages, on a local 7B model. 62.5 F1, no training."></a>
+<a href="https://github.com/adambisa/natural-language-to-bash"><img src="assets/natural-language-to-bash.svg" width="100%" alt="natural-language-to-bash: plain English in, a bash command out. 191 of 300 tasks solved."></a>
 
----
+<img src="assets/pulse.svg" width="100%" alt="A heart trace of the last 70 days, with one beat for each day I shipped something.">
 
-## `01` — STACK
-
-![Python](https://img.shields.io/badge/PYTHON-ecebe6?style=for-the-badge)
-![TypeScript](https://img.shields.io/badge/TYPESCRIPT-ecebe6?style=for-the-badge)
-![SQL](https://img.shields.io/badge/SQL-ecebe6?style=for-the-badge)
-![PyTorch](https://img.shields.io/badge/PYTORCH-ecebe6?style=for-the-badge)
-![OpenCV](https://img.shields.io/badge/OPENCV-ecebe6?style=for-the-badge)
-![scikit-learn](https://img.shields.io/badge/SCIKIT--LEARN-ecebe6?style=for-the-badge)
-![pandas](https://img.shields.io/badge/PANDAS-ecebe6?style=for-the-badge)
-![NumPy](https://img.shields.io/badge/NUMPY-ecebe6?style=for-the-badge)
-![React](https://img.shields.io/badge/REACT-ecebe6?style=for-the-badge)
-![Vue](https://img.shields.io/badge/VUE-ecebe6?style=for-the-badge)
-![tRPC](https://img.shields.io/badge/TRPC-ecebe6?style=for-the-badge)
-![NestJS](https://img.shields.io/badge/NESTJS-ecebe6?style=for-the-badge)
-![FastAPI](https://img.shields.io/badge/FASTAPI-ecebe6?style=for-the-badge)
-![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-ecebe6?style=for-the-badge)
-![AWS](https://img.shields.io/badge/AWS-ecebe6?style=for-the-badge)
-
----
-
-## `02` — STATS
-
-<p>
-  <img src="assets/stats.svg" alt="GitHub stats" width="49%">
-  <img src="assets/langs.svg" alt="Most used languages" width="49%">
-</p>
-
----
-
-## `03` — PROJECTS
-
-**SEE PINNED REPOS BELOW ↓**
+<a href="https://github.com/adambisa/natural-language-to-bash"><img src="assets/command.svg" width="100%" alt="Today's request, and the bash command my local 7B model answered with."></a>

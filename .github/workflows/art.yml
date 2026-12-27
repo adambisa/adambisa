@@ -1,30 +1,28 @@
-name: Refresh stats cards
+name: Refresh README art
 
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [scripts/cards.py]
+    paths: [scripts/**, .github/workflows/art.yml]
 
 permissions:
   contents: write
 
 jobs:
-  cards:
+  art:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # STATS_TOKEN (classic PAT, repo + read:user) lets PR/issue/commit counts include private
-      # work; without it the Actions token sees public activity only.
-      - run: python3 scripts/cards.py
+      - run: python3 scripts/art.py
         env:
-          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
           git diff --quiet assets/ && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Refresh stats cards"
+          git commit -am "Refresh README art"
           git push

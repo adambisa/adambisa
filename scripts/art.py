@@ -158,13 +158,105 @@ def asterisk(days: list[Day]) -> str:
     return svg(420, "Adam Bisa. AI, ML, software and data, Bratislava", body, css)
 
 
-def blob(radius: float, wobble: float) -> str:
-    points = []
-    for i in range(60):
-        a = i / 60 * math.tau
-        r = radius * (1 + wobble * math.sin(a * 3 + 0.6) + wobble * 0.7 * math.sin(a * 2))
-        points.append(f"{math.cos(a) * r:.1f},{math.sin(a) * r:.1f}")
-    return f"M{'L'.join(points)}Z"
+def motion_capture() -> str:
+    """A crossroads seen by a drone. Every box is a car the network found, on the path it tracked. See crossroads.json."""
+    scene = json.loads((SCRIPTS / "crossroads.json").read_text())
+    frames, seconds, rest, tail = 432, 18, 200, 48  # rest: the frame shown where animation is off
+    k, height = 0.64, 420
+
+    def at(x: float, y: float) -> tuple[float, float]:
+        return x * k, (y - 10) * k
+
+    def percent(frame: float) -> str:
+        return f"{frame / frames * 100:.4g}%"
+
+    shapes, css = [], []
+    for car in scene["cars"]:
+        path, name = car["path"], f"c{car['id']}"
+        first, last = path[0][0], path[-1][0]
+        points = [at(x, y) for _, x, y, _ in path]
+        run = [0.0]
+        for a, b in zip(points, points[1:]):
+            run.append(run[-1] + math.dist(a, b))
+        w, h = (v * k for v in car["size"])
+        box = f'<rect x="{-w / 2:.1f}" y="{-h / 2:.1f}" width="{w:.1f}" height="{h:.1f}"'
+        shown = int(first <= rest <= last)
+        enter = f"0%,{percent(first)}{{opacity:0}}{percent(first + 4)}" if first > 8 else "0%"
+        leave = f"{percent(last)}{{opacity:1}}{percent(last + 6)},100%{{opacity:0}}" if last < frames - 12 else "100%{opacity:1}"
+        css.append(f"@keyframes {name}o{{{enter}{{opacity:1}}{leave}}}")
+        fade = f"opacity:{shown};animation-name:{name}o"
+        if run[-1] < 8:
+            x, y = points[0]
+            shapes.append(f'<g class="car" style="{fade}"><g transform="translate({x:.1f} {y:.1f})">{box} stroke="{MUTED}"/></g></g>')
+            continue
+
+        def distance(frame: float) -> float:
+            for i in range(1, len(path)):
+                if frame <= path[i][0]:
+                    t = max(0, frame - path[i - 1][0]) / max(1, path[i][0] - path[i - 1][0])
+                    return (run[i - 1] + (run[i] - run[i - 1]) * t) / run[-1] * 100
+            return 100.0
+
+        def state(frame: float, going: int) -> str:
+            head = distance(frame)
+            line = head - distance(frame - tail)
+            return f"offset-distance:{head:.1f}%;stroke-dasharray:{line:.1f} 300;stroke-dashoffset:{line - head:.1f};color:{ACCENT if going else MUTED}"
+
+        # The trail also changes speed when its far end passes a saved point.
+        stops = {f: g for f, _, _, g in path}
+        for f, _, _, _ in path:
+            if f + tail < last:
+                stops.setdefault(f + tail, [g for q, _, _, g in path if q <= f + tail][-1])
+        keys = "".join(f"{percent(f)}{{{state(f, g)}}}" for f, g in sorted(stops.items()))
+        css.append(f"@keyframes {name}{{{keys}}}")
+        d = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in points)
+        still = state(min(max(rest, first), last), [g for f, _, _, g in path if f <= max(rest, first)][-1])
+        move = f"offset-path:path('{d}');{still};animation-name:{name}"
+        label = str(car["id"])
+        step = width("mono", "0", 10)
+        wide = step * len(label) + 5
+        digits = "".join(f'<use href="#n{n}" x="{2.5 + i * step:.1f}" y="-2"/>' for i, n in enumerate(label))
+        shapes.append(
+            f'<g class="car" style="{fade}">'
+            f'<path class="car" pathLength="100" d="{d}" style="{still};animation-name:{name}"/>'
+            f'<g class="car on" style="{move}">{box} stroke-dasharray="none"/>'
+            f'<g transform="translate({-w / 2 - 0.75:.1f} {-h / 2:.1f})"><rect y="-11" width="{wide:.1f}" height="11" fill="currentColor" stroke="none"/>'
+            f'{digits}</g></g></g>'
+        )
+
+    def dashes(x0: float, y0: float, x1: float, y1: float, pattern: str, wide: float) -> str:
+        (a, b), (c, d) = at(x0, y0), at(x1, y1)
+        return f'<path d="M{a:.0f},{b:.0f}L{c:.0f},{d:.0f}" stroke="#3a3a38" stroke-width="{wide}" stroke-dasharray="{pattern}"/>'
+
+    road = "M" + "L".join(f"{x:.0f},{y:.0f}" for x, y in (at(*p) for p in scene["road"])) + "Z"
+    lines = [
+        *(dashes(x, y0, x, y1, "9 9", 1) for x in (555, 612, 720, 765) for y0, y1 in ((-20, 100), (566, 700))),
+        *(dashes(x0, y, x1, y, "9 9", 1) for y in (250, 290, 375, 420) for x0, x1 in ((-20, 390), (926, 1340))),
+        *(dashes(490, y, 806, y, "3 4", 22) for y in (150, 518)),
+        *(dashes(x, 212, x, 456, "3 4", 22) for x in (430, 880)),
+    ]
+    numbers = "".join(f'<g id="n{n}" stroke="none">{text("mono", n, 0, 0, 10, INK)}</g>' for n in "0123456789")
+    copy = ["Finds cars from a drone and", "follows each one, with a small", "network I trained from scratch."]
+    body = "\n".join(
+        [
+            f"<defs>{numbers}</defs>",
+            f'<path d="{road}" fill="#1b1b1a"/>',
+            *lines,
+            f'<g class="scene" fill="none" stroke="currentColor" stroke-width="1.5">{"".join(shapes)}</g>',
+            text("bold", "motion-capture", 24, 44, 24, tracking=-0.04),
+            text("mono", "REAL TRACKS, ONE DRONE CLIP", 24, 70, 14, MUTED),
+            *(text("mono", line, 24, 340 + i * 22, 15, SOFT) for i, line in enumerate(copy)),
+            text("black", "97%", 816, 62, 58, anchor="end", tracking=-0.05),
+            text("mono", "OF 9,100 VEHICLES FOUND", 816, 92, 14, SOFT, "end"),
+            text("mono", "IN 180 TEST PHOTOS", 816, 112, 14, MUTED, "end"),
+        ]
+    )
+    css += [
+        f".car{{animation:{seconds}s linear infinite}}.on{{offset-rotate:0deg}}",
+        f".scene{{animation:scene {seconds}s linear infinite}}@keyframes scene{{0%,100%{{opacity:0}}2%,98%{{opacity:1}}}}",
+    ]
+    label = "motion-capture: finds cars from a drone and follows each one, with a small network I trained from scratch. 97% of 9,100 vehicles found in 180 test photos"
+    return svg(height, label, body, "".join(css))
 
 
 def project(name: str, lines: list[str], result: str, unit: str, icon: str, css: str) -> str:
@@ -181,16 +273,6 @@ def project(name: str, lines: list[str], result: str, unit: str, icon: str, css:
 
 
 def projects() -> dict[str, str]:
-    heart = (
-        f'<path class="wall" d="{blob(40, 0.04)}" fill="none" stroke="{PAPER}" stroke-width="4"/>'
-        f'<path class="blood" d="{blob(26, 0.07)}" fill="{ACCENT}"/>'
-    )
-    beat = "@keyframes {0}{{0%,60%,100%{{transform:scale(1)}}10%{{transform:scale({1})}}24%{{transform:scale(.99)}}36%{{transform:scale({2})}}}}"
-    heart_css = (
-        ".wall{animation:wall 1.1s ease-in-out infinite}.blood{animation:blood 1.1s ease-in-out infinite}"
-        + beat.format("wall", 0.93, 0.97)
-        + beat.format("blood", 0.68, 0.84)
-    )
     hop = (
         f'<path d="M-42,-34H-10V8H-42ZM10,-8H42V34H10Z" fill="none" stroke="{PAPER}" stroke-width="4"/>'
         f'<circle class="hop" cx="26" cy="13" r="7" fill="{ACCENT}"/>'
@@ -205,14 +287,6 @@ def projects() -> dict[str, str]:
     )
     prompt_css = ".key{animation:key 1.6s steps(6) infinite}@keyframes key{0%{transform:scaleX(.16)}80%,100%{transform:scaleX(1)}}"
     return {
-        "change-of-heart": project(
-            "change-of-heart",
-            ["Outlines and measures the heart in an MRI,", "then drafts a report a doctor signs."],
-            "WIP",
-            "IN PROGRESS",
-            heart,
-            heart_css,
-        ),
         "hotpotqa-rag": project(
             "hotpotqa-rag",
             ["Answers questions that need two Wikipedia", "pages, on a local 7B model."],
@@ -233,7 +307,7 @@ def projects() -> dict[str, str]:
 
 
 def pulse(days: list[Day]) -> str:
-    """A heart trace where each day with contributions is a beat, and quiet days rest."""
+    """A pulse trace where each day with contributions is a beat, and quiet days rest."""
     recent = days[-PULSE_DAYS:]
     base, left, step = 188, 24, 792 / PULSE_DAYS
     points: list[tuple[float, float]] = [(left, base)]
@@ -318,7 +392,7 @@ if __name__ == "__main__":
     if not token:
         raise SystemExit("set GH_TOKEN")
     days = fetch_days(token)
-    images = {"asterisk": asterisk(days), "pulse": pulse(days), "command": command(days[-1][0]), **projects()}
+    images = {"asterisk": asterisk(days), "pulse": pulse(days), "command": command(days[-1][0]), "motion-capture": motion_capture(), **projects()}
     for name, image in images.items():
         (ASSETS / f"{name}.svg").write_text(image)
     print(f"wrote {', '.join(images)}")

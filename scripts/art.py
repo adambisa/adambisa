@@ -251,9 +251,10 @@ def motion_capture() -> str:
             text("mono", "IN 180 TEST PHOTOS", 816, 112, 14, MUTED, "end"),
         ]
     )
+    start = f"-{rest / frames * seconds:.2f}s"  # opens in the middle of the traffic, not on an empty street
     css += [
-        f".car{{animation:{seconds}s linear infinite}}.on{{offset-rotate:0deg}}",
-        f".scene{{animation:scene {seconds}s linear infinite}}@keyframes scene{{0%,100%{{opacity:0}}2%,98%{{opacity:1}}}}",
+        f".car{{animation:{seconds}s linear {start} infinite}}.on{{offset-rotate:0deg}}",
+        f".scene{{animation:scene {seconds}s linear {start} infinite}}@keyframes scene{{0%,100%{{opacity:0}}2%,98%{{opacity:1}}}}",
     ]
     label = "motion-capture: finds cars from a drone and follows each one, with a small network I trained from scratch. 97% of 9,100 vehicles found in 180 test photos"
     return svg(height, label, body, "".join(css))
